@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celengan Ajeng 💙</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(147, 197, 253, 0.37);
+        }
+
+        /* Cute Bouncing Animation */
+        .cute-bounce {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Custom Scrollbar for History */
+        .history-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .history-scroll::-webkit-scrollbar-track {
+            background: #eff6ff; 
+            border-radius: 10px;
+        }
+        .history-scroll::-webkit-scrollbar-thumb {
+            background: #93c5fd; 
+            border-radius: 10px;
+        }
+
+        /* Decorative Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.6;
+            z-index: -1;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+        .cloud1 { width: 100px; height: 30px; top: 10%; left: 5%; animation: moveClouds 15s linear infinite; }
+        .cloud1::before { width: 40px; height: 40px; top: -20px; left: 15px; }
+        .cloud1::after { width: 50px; height: 50px; top: -30px; right: 15px; }
+
+        .cloud2 { width: 120px; height: 40px; top: 25%; right: -10%; animation: moveClouds 20s linear infinite reverse; }
+        .cloud2::before { width: 50px; height: 50px; top: -25px; left: 20px; }
+        .cloud2::after { width: 60px; height: 60px; top: -35px; right: 20px; }
+
+        @keyframes moveClouds {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(120vw); }
+        }
+    </style>
+</head>
+<body class="text-blue-900 py-8 px-4 flex justify-center items-center relative">
+
+    <!-- Decorative Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="max-w-md w-full space-y-6 z-10">
+        <!-- Header Section -->
+        <div class="text-center space-y-2">
+            <div class="inline-block text-5xl text-blue-400 cute-bounce mb-2">
+                <i class="fas fa-piggy-bank"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-blue-800">Celengan Ajeng ✨</h1>
+            <p class="text-sm text-blue-600 font-medium">Semangat nabungnya, Ajeng! You can do it!</p>
+        </div>
+
+        <!-- Total Tabungan Card -->
+        <div class="glass-card rounded-3xl p-6 text-center transform transition duration-300 hover:scale-105">
+            <p class="text-blue-500 font-semibold mb-1">Total Tabungan Saat Ini</p>
+            <h2 id="total-amount" class="text-4xl font-bold text-blue-700 tracking-tight">Rp 0</h2>
+        </div>
+
+        <!-- Form Input Card -->
+        <div class="glass-card rounded-3xl p-6">
+            <h3 class="font-bold text-blue-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-coins text-yellow-400"></i> Tambah Tabungan
+            </h3>
+            <form id="nabung-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-blue-700 mb-1">Nominal (Rp)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-blue-400 font-bold">Rp</span>
+                        <input type="number" id="amount" required min="1000" placeholder="10000"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-blue-100 bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold text-blue-800">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-blue-700 mb-1">Keterangan / Tujuan</label>
+                    <input type="text" id="desc" placeholder="Contoh: Sisa uang jajan, atau buat beli skincare..."
+                        class="w-full px-4 py-3 rounded-xl border-2 border-blue-100 bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-100 outline-none transition-all text-blue-800">
+                </div>
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-blue-400 to-blue-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-300/50 hover:from-blue-500 hover:to-blue-600 active:scale-95 transition-all flex justify-center items-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Simpan Tabungan
+                </button>
+            </form>
+        </div>
+
+        <!-- History Card -->
+        <div class="glass-card rounded-3xl p-6">
+            <h3 class="font-bold text-blue-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-history text-blue-400"></i> Riwayat Tabungan
+            </h3>
+            <div id="history-list" class="history-scroll max-h-60 overflow-y-auto pr-2 space-y-3">
+                <!-- Data will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data State (Sementara disimpan di memori selama halaman dibuka)
+        let total = 0;
+        let history = [];
+
+        // Format angka ke format Rupiah
+        const formatRp = (angka) => {
+            return new Intl.NumberFormat('id-ID', { 
+                style: 'currency', 
+                currency: 'IDR', 
+                minimumFractionDigits: 0 
+            }).format(angka);
+        };
+
+        // Fungsi untuk mengupdate tampilan UI
+        const updateUI = () => {
+            // Update Total
+            document.getElementById('total-amount').innerText = formatRp(total);
+            
+            // Update List Riwayat
+            const historyContainer = document.getElementById('history-list');
+            historyContainer.innerHTML = '';
+
+            if(history.length === 0) {
+                historyContainer.innerHTML = `
+                    <div class="text-center py-6">
+                        <i class="fas fa-box-open text-3xl text-blue-200 mb-2"></i>
+                        <p class="text-blue-400 text-sm italic">Belum ada data, yuk mulai nabung hari ini! 💙</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Tampilkan dari yang terbaru
+            history.slice().reverse().forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center p-4 bg-white/60 rounded-2xl border border-blue-50 shadow-sm hover:shadow-md transition-shadow';
+                itemDiv.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex justify-center items-center text-blue-500">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-blue-900 text-sm">${item.desc}</p>
+                            <p class="text-xs text-blue-400 mt-0.5"><i class="far fa-calendar-alt"></i> ${item.date}</p>
+                        </div>
+                    </div>
+                    <div class="font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg text-sm">
+                        +${formatRp(item.amount)}
+                    </div>
+                `;
+                historyContainer.appendChild(itemDiv);
+            });
+        };
+
+        // Handle Submit Form
+        const form = document.getElementById('nabung-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const amountInput = document.getElementById('amount');
+            const descInput = document.getElementById('desc');
+            
+            const amount = parseInt(amountInput.value);
+            const desc = descInput.value.trim() || 'Tabungan Harian 🌸';
+
+            if(!amount || amount <= 0) return;
+
+            // Dapatkan waktu saat ini
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { 
+                day: 'numeric', month: 'short', year: 'numeric',
+                hour: '2-digit', minute:'2-digit'
+            });
+
+            // Update State
+            total += amount;
+            history.push({ amount, desc, date: dateStr });
+
+            // Panggil animasi Confetti meriah!
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#60a5fa', '#93c5fd', '#bfdbfe', '#ffffff', '#fcd34d']
+            });
+
+            // Update UI & Reset Form
+            updateUI();
+            form.reset();
+            amountInput.focus();
+        });
+
+        // Inisialisasi awal
+        updateUI();
+    </script>
+</body>
+</html>
